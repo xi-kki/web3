@@ -57,6 +57,13 @@ h2{scroll-margin-top:16px}
 .card.feature{display:grid;grid-template-columns:1.1fr 1fr;align-items:center}
 .card.feature .shot{grid-row:1/6;grid-column:1;height:100%;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line)}
 .card.feature>:not(.shot){grid-column:2}
+/* card sizing fix: img height attr was forcing 400px */
+.shot-link{display:block;margin:0!important}
+.shot{height:auto!important;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card.feature .shot-link{grid-column:1;grid-row:1/6;align-self:stretch;height:100%}
+.card.feature .shot{height:100%!important;aspect-ratio:auto;border-right:1px solid var(--line)}
+@media (max-width:640px){.card.feature .shot-link{height:auto}.card.feature .shot{height:auto!important;aspect-ratio:16/10}}
 @media (max-width:640px){
   .wrap{padding:20px 16px 60px}
   .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:2px 16px 10px;scrollbar-width:none}
